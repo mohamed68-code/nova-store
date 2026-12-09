@@ -6,6 +6,7 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var imgSrc = function (v) { return (window.NOVA_IMAGES && window.NOVA_IMAGES[v]) || v; };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -313,7 +314,7 @@
         card.getAttribute("data-name") || "NOVA",
         parseInt(card.getAttribute("data-price"), 10) || 0,
         colorEl ? colorEl.textContent.trim() : "",
-        card.getAttribute("data-img") || ""
+        imgSrc(card.getAttribute("data-img") || "")
       );
     });
   });
@@ -345,7 +346,7 @@
           img.style.opacity = "0";
           var next = new Image();
           next.onload = function () { img.src = src; img.style.opacity = "1"; };
-          next.src = src;
+          next.src = imgSrc(src);
         }
         if (label) label.textContent = color;
         if (card) {
