@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA — Sound, sculpted</title>
+<meta name="description" content="NOVA makes over-ear headphones, earbuds and speakers machined from aluminium and tuned by ear. A scroll-driven storefront demo built with vanilla HTML, CSS and JavaScript.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="NOVA — Sound, sculpted">
+<meta property="og:description" content="Aluminium headphones, earbuds and speakers. A scroll-driven storefront demo built with vanilla HTML, CSS and JavaScript.">
+<meta property="og:image" content="assets/img/nova-one-midnight.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f751'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow-follow" id="glowFollow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="NOVA, back to top">NOVA<span class="nav__dot">.</span></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#story">Sound</a>
+    <a href="#collection">Collection</a>
+    <a href="#craft">Craft</a>
+    <a href="#support">Support</a>
+  </nav>
+  <div class="nav__actions">
+    <button class="bag" id="openCart" type="button" aria-controls="cart" aria-expanded="false">
+      <span>Bag</span><span class="bag__count" id="bagCount">0</span>
+    </button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Menu">
+    <a href="#story"><span>01</span>Sound</a>
+    <a href="#collection"><span>02</span>Collection</a>
+    <a href="#craft"><span>03</span>Craft</a>
+    <a href="#shop"><span>04</span>Shop</a>
+    <a href="#support"><span>05</span>Support</a>
+  </nav>
+  <p class="menu__foot">Free shipping worldwide · 30-day returns</p>
+</div>
+
+<main id="top">
+
+  <!-- ── Hero ─────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero__orb hero__orb--a" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--b" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>NOVA ONE · Spatial audio</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in">Sound,</span></span>
+          <span class="line"><span class="line__in"><em>sculpted</em>.</span></span>
+        </h1>
+        <p class="hero__lede">Over-ear headphones machined from a single billet of aluminium, tuned by ear in Copenhagen. Silence when you need it. A room of sound when you don't.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#shop" data-cursor>Shop the collection</a>
+          <a class="btn btn--ghost" href="#story" data-cursor>Explore the story</a>
+        </div>
+        <ul class="hero__specs">
+          <li><strong>40 h</strong><span>playtime</span></li>
+          <li><strong>3</strong><span>finishes</span></li>
+          <li><strong>2 yr</strong><span>warranty</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__media" id="heroMedia">
+        <div class="hero__panel">
+          <img src="assets/img/nova-one-midnight.jpg" alt="NOVA One over-ear headphones in Midnight black" width="1254" height="1254" fetchpriority="high">
+        </div>
+        <span class="chip chip--tl">Active noise cancelling</span>
+        <span class="chip chip--br">$349</span>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#story" aria-label="Scroll to the story">
+      <span>Scroll</span><i aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- ── Ticker ───────────────────────────────────────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Free shipping worldwide</span><b>✦</b><span>30-day returns</span><b>✦</b><span>2-year warranty</span><b>✦</b><span>Tuned by ear</span><b>✦</b>
+      <span>Free shipping worldwide</span><b>✦</b><span>30-day returns</span><b>✦</b><span>2-year warranty</span><b>✦</b><span>Tuned by ear</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- ── Sticky story ─────────────────────────────────── -->
+  <section class="story" id="story">
+    <div class="story__pin">
+      <div class="story__media">
+        <img id="storyImg" src="assets/img/nova-one-midnight.jpg" alt="NOVA One headphones, lit from the side" width="1254" height="1254" loading="lazy">
+        <div class="story__halo" aria-hidden="true"></div>
+      </div>
+
+      <div class="story__copy">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Three things worth knowing</p>
+        <div class="story__steps" id="storySteps">
+          <article class="step is-active">
+            <span class="step__num">01</span>
+            <h2>Silence, engineered.</h2>
+            <p>Six microphones read the room 48,000 times a second. The drivers cancel what's left before it reaches your ear, so a train carriage sounds like a quiet studio.</p>
+          </article>
+          <article class="step">
+            <span class="step__num">02</span>
+            <h2>Forty hours. One charge.</h2>
+            <p>A full working week of listening with noise cancelling on. Ten minutes on the cable buys another five hours, which is one flight to Berlin.</p>
+          </article>
+          <article class="step">
+            <span class="step__num">03</span>
+            <h2>Machined, not moulded.</h2>
+            <p>The yoke starts as a solid block of aluminium and loses 82% of its mass on the mill. What's left is one seam-free arc that will not creak in five years.</p>
+          </article>
+        </div>
+        <div class="story__rail" aria-hidden="true"><span id="storyFill"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Horizontal rail ──────────────────────────────── -->
+  <section class="rail" id="collection">
+    <div class="rail__pin">
+      <div class="rail__head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>The collection</p>
+        <h2>Four ways to listen.</h2>
+        <p class="rail__hint" aria-hidden="true">Scroll →</p>
+      </div>
+      <div class="rail__track" id="railTrack">
+        <article class="tile">
+          <div class="tile__media"><img src="assets/img/nova-one-midnight.jpg" alt="NOVA One in Midnight" width="1254" height="1254" loading="lazy"></div>
+          <div class="tile__body"><span class="tile__tag">Over-ear</span><h3>NOVA One</h3><p>Forty hours of silence, three finishes, one arc of aluminium.</p><span class="tile__price">$349</span></div>
+        </article>
+        <article class="tile">
+          <div class="tile__media"><img src="assets/img/nova-air.jpg" alt="NOVA Air earbuds in an open charging case" width="1254" height="1254" loading="lazy"></div>
+          <div class="tile__body"><span class="tile__tag">In-ear</span><h3>NOVA Air</h3><p>Six grams each, eight hours in the buds, thirty-two with the case.</p><span class="tile__price">$189</span></div>
+        </article>
+        <article class="tile">
+          <div class="tile__media"><img src="assets/img/nova-beam.jpg" alt="NOVA Beam speaker in charcoal fabric" width="1254" height="1254" loading="lazy"></div>
+          <div class="tile__body"><span class="tile__tag">Speaker</span><h3>NOVA Beam</h3><p>A room-filling cylinder wrapped in recycled acoustic felt.</p><span class="tile__price">$249</span></div>
+        </article>
+        <article class="tile">
+          <div class="tile__media"><img src="assets/img/nova-one-sand.jpg" alt="NOVA One in Sand" width="1254" height="1254" loading="lazy"></div>
+          <div class="tile__body"><span class="tile__tag">Limited</span><h3>NOVA One Sand</h3><p>The same arc in warm sand aluminium. Two thousand pairs a year.</p><span class="tile__price">$379</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Craft band ───────────────────────────────────── -->
+  <section class="band" id="craft">
+    <img class="band__img" id="bandImg" src="assets/img/nova-scene.jpg" alt="NOVA One headphones resting on a stone plinth in a dark gallery" width="1916" height="821" loading="lazy">
+    <div class="band__inner">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Craft</p>
+      <blockquote>Built to be <em>kept</em>.</blockquote>
+      <p>Every pair is assembled by hand, tested for twenty minutes of pink noise and signed inside the headband by the person who built it. Spare parts stay available for a decade.</p>
+    </div>
+  </section>
+
+  <!-- ── Shop ─────────────────────────────────────────── -->
+  <section class="shop" id="shop">
+    <div class="shop__head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Shop</p>
+        <h2>The collection</h2>
+      </div>
+      <p class="shop__note">Free shipping worldwide. Thirty days to change your mind.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-product="one" data-name="NOVA One" data-price="349" data-img="assets/img/nova-one-midnight.jpg">
+        <div class="card__media">
+          <img class="card__img" src="assets/img/nova-one-midnight.jpg" alt="NOVA One over-ear headphones in Midnight" width="1254" height="1254" loading="lazy">
+          <div class="swatches" role="group" aria-label="Finish for NOVA One">
+            <button class="swatch is-active" type="button" aria-pressed="true" style="--sw:#1b1b1f" aria-label="Midnight" data-img="assets/img/nova-one-midnight.jpg" data-color="Midnight"></button>
+            <button class="swatch" type="button" aria-pressed="false" style="--sw:#d9c6a4" aria-label="Sand" data-img="assets/img/nova-one-sand.jpg" data-color="Sand"></button>
+            <button class="swatch" type="button" aria-pressed="false" style="--sw:#c9ccd2" aria-label="Chrome" data-img="assets/img/nova-one-chrome.jpg" data-color="Chrome"></button>
+          </div>
+          <button class="card__add" type="button" data-add>Add to bag</button>
+        </div>
+        <div class="card__body">
+          <div class="card__title"><h3>NOVA One</h3><span class="card__price">$349</span></div>
+          <p class="card__sub">Over-ear · Spatial audio · <span class="card__color">Midnight</span></p>
+        </div>
+      </article>
+
+      <article class="card" data-product="air" data-name="NOVA Air" data-price="189" data-img="assets/img/nova-air.jpg">
+        <div class="card__media">
+          <img class="card__img" src="assets/img/nova-air.jpg" alt="NOVA Air earbuds in an open charging case" width="1254" height="1254" loading="lazy">
+          <button class="card__add" type="button" data-add>Add to bag</button>
+        </div>
+        <div class="card__body">
+          <div class="card__title"><h3>NOVA Air</h3><span class="card__price">$189</span></div>
+          <p class="card__sub">In-ear · 32 h with case</p>
+        </div>
+      </article>
+
+      <article class="card" data-product="beam" data-name="NOVA Beam" data-price="249" data-img="assets/img/nova-beam.jpg">
+        <div class="card__media">
+          <img class="card__img" src="assets/img/nova-beam.jpg" alt="NOVA Beam speaker in charcoal woven fabric" width="1254" height="1254" loading="lazy">
+          <button class="card__add" type="button" data-add>Add to bag</button>
+        </div>
+        <div class="card__body">
+          <div class="card__title"><h3>NOVA Beam</h3><span class="card__price">$249</span></div>
+          <p class="card__sub">Speaker · Room-tuned</p>
+        </div>
+      </article>
+
+      <article class="card" data-product="one-sand" data-name="NOVA One Sand" data-price="379" data-img="assets/img/nova-one-sand.jpg">
+        <div class="card__media">
+          <img class="card__img" src="assets/img/nova-one-sand.jpg" alt="NOVA One over-ear headphones in Sand" width="1254" height="1254" loading="lazy">
+          <span class="card__badge">Limited</span>
+          <button class="card__add" type="button" data-add>Add to bag</button>
+        </div>
+        <div class="card__body">
+          <div class="card__title"><h3>NOVA One Sand</h3><span class="card__price">$379</span></div>
+          <p class="card__sub">Over-ear · 2,000 pairs a year</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Numbers ──────────────────────────────────────── -->
+  <section class="stats">
+    <div class="stat"><strong><span class="count" data-count="40">0</span><i>h</i></strong><span>of playtime with noise cancelling on</span></div>
+    <div class="stat"><strong><span class="count" data-count="6">0</span><i>mics</i></strong><span>reading the room, forty-eight thousand times a second</span></div>
+    <div class="stat"><strong><span class="count" data-count="82">0</span><i>%</i></strong><span>of the yoke removed on the mill, not added</span></div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────── -->
+  <footer class="foot" id="support">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <p class="foot__logo">NOVA<span>.</span></p>
+        <p>Aluminium, felt and sound. Designed in Copenhagen, built in Aarhus.</p>
+      </div>
+      <form class="signup" id="signup" novalidate>
+        <label for="email">Hear about new finishes first</label>
+        <div class="signup__row">
+          <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn btn--primary" type="submit">Join</button>
+        </div>
+        <p class="signup__msg" id="signupMsg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="foot__cols">
+        <div><h4>Shop</h4><a href="#shop">NOVA One</a><a href="#shop">NOVA Air</a><a href="#shop">NOVA Beam</a></div>
+        <div><h4>Support</h4><a href="#support">Shipping</a><a href="#support">Returns</a><a href="#support">Warranty</a></div>
+        <div><h4>About</h4><a href="#craft">Craft</a><a href="#story">Sound</a><a href="https://github.com/mohamed68-code" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>NOVA is a fictional brand. This storefront is a front-end demo built with vanilla HTML, CSS and JavaScript by <a href="https://github.com/mohamed68-code" rel="noopener">Mohamed Esam</a>.</p>
+      <p>© <span id="year">2026</span> NOVA Studio</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ── Cart ───────────────────────────────────────────── -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart__head">
+    <h2>Your bag</h2>
+    <button class="cart__close" id="closeCart" type="button" aria-label="Close bag">✕</button>
+  </div>
+  <div class="cart__items" id="cartItems"></div>
+  <p class="cart__empty" id="cartEmpty">Nothing here yet. Add something you'll keep for years.</p>
+  <div class="cart__foot">
+    <div class="cart__row"><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
+    <p class="cart__note">Shipping and taxes are calculated at checkout.</p>
+    <button class="btn btn--primary btn--full" id="checkout" type="button">Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
